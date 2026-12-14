@@ -52,10 +52,8 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<version.java>17</version.java>
-		<spring-boot.version>4.1.1</spring-boot.version>
-		<version.jackson>2.21.7</version.jackson>
-		<version.jackson3>3.1.7</version.jackson3>
-		<spring-ai.version>2.0.1</spring-ai.version>
+		<spring-boot.version>4.1.3</spring-boot.version>
+		<spring-ai.version>2.1.0</spring-ai.version>
 		<!-- Jackson (2.x and 3.x) is managed by the Spring Boot BOM; do not pin it here. -->
 		<mcp-security.version>0.1.14</mcp-security.version>
 		<jjwt.version>0.12.6</jjwt.version>
@@ -67,33 +65,6 @@
 
 	<dependencyManagement>
 		<dependencies>
-			<!-- Addressing Jackson 2 CVEs coming from v2.21.5
-			 jackson-core:
-			 CVE-2026-89407, CVE-2026-89425,
-			 CVE-2026-19032, CVE-2026-83557
-			 jackson-databind:
-			 CVE-2026-68497, CVE-2026-91776, CVE-2026-91777 -->
-			<dependency>
-				<groupId>com.fasterxml.jackson</groupId>
-				<artifactId>jackson-bom</artifactId>
-				<version>${version.jackson}</version>
-				<scope>import</scope>
-				<type>pom</type>
-			</dependency>
-			<!-- Addressing Jackson 3 CVEs coming from v3.1.5
-			 jackson-core:
-			 CVE-2026-91776, CVE-2026-91777,
-			 CVE-2026-89407, CVE-2026-89425.
-			 jackson-databind:
-			 CVE-2026-83557, CVE-2026-19032, CVE-2026-83557 -->
-			<dependency>
-				<groupId>tools.jackson</groupId>
-				<artifactId>jackson-bom</artifactId>
-				<version>${version.jackson3}</version>
-				<scope>import</scope>
-				<type>pom</type>
-			</dependency>
-
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-dependencies</artifactId>
@@ -102,7 +73,7 @@
 				<scope>import</scope>
 			</dependency>
 
-			<!-- caffeine wants 2.49.0 -->
+			<!-- caffeine wants 2.49.0, gson (via jjwt-gson) 2.41.0: still needed for dependency convergence -->
 			<dependency>
 				<groupId>com.google.errorprone</groupId>
 				<artifactId>error_prone_annotations</artifactId>
